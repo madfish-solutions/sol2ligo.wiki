@@ -12,7 +12,7 @@ Contract in Ligo should always return list of operations and state change. It is
 Events are simply not supported in Ligo. We may strive to emulate them using dummy transactions so clients can catch these transactions as events
 
 ### Foreign calls
-TBD
+Foreign calls are going to be invoked using `transaction` to other contract. This transaction is going to be `action` wrapping `record` containing arguments for foreign contract call. It will also provide `action` for passing back return value by passing current contract call.
 
 ### Mutability
 TBD
