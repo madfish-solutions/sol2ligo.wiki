@@ -4,9 +4,9 @@ There are some specific variables and functions in Solidity and Ligo that are co
 Ether and Tez have different precision. The smallest part of Ethereum is wei, 1ether == 1e18wei, meanwhile, the smallest part of Tez is mutez, 1tez = 1e6mutez. So the compiler use following convention:
 
 ```
-szabo == 1mutez
-finney = 1_000mutez
-ether = 1_000_000mutez
+szabo => 1mutez
+finney => 1_000mutez
+ether => 1_000_000mutez
 ```
 
 # Time Variables
@@ -14,15 +14,88 @@ ether = 1_000_000mutez
 In the solidity time is calculated based on the assumption that 1 second sequels 1. Then for Ligo the logic is the  same.
 
 ```
-1 == 1 seconds
-1 minutes == 60
-1 hours == 3600
-1 days == 86400
-1 weeks == 604800
+1 seconds => 1
+1 minutes => 60
+1 hours => 3600
+1 days => 86400
+1 weeks => 604800
 ```
 
-# Globally Available Variables
+# Block and Transaction Properties
+
+Not all variables are presented on Ligo. Currently, only the following ones can be transpiled:
+
+```
+msg.sender => sender
+tx.origin => source
+block.timestamp => now
+msg.value => amount
+now => now
+```
+And other parametrs are not accesible in the contract:
+```
+blockhash(uint blockNumber)
+block.blockhash(uint blockNumber)
+block.coinbase
+block.difficulty
+block.gaslimit
+block.number
+gasleft()
+msg.data
+msg.sig
+msg.gas
+tx.gasprice
+```
+
+# ABI Encoding and Decoding Functions
+
+
+```
+abi.decode => [[not supported by pascalligo but other ligo dialects]]
+abi.encode => bytes_pack
+abi.encodePacked => bytes_pack
+abi.encodeWithSelector => bytes_pack
+abi.encodeWithSignature => bytes_pack
+```
+# Error Handling
+
+```
+assert(bool condition) => if condition then skip else failwith(string error_msg)
+require(bool condition) => if condition then skip else failwith(string error_msg) 
+revert() => failwith(string error_msg)
+```
 
 # Mathematical and Cryptographic Functions
 
-# Address Related
+Ligo doesn't support all solidity mathematical functions:
+
+```
+addmod(uint x, uint y, uint k) => (x + y) % k 
+mulmod(uint x, uint y, uint k) => (x * y) % k 
+sha256(bytes memory) => sha_256
+```
+
+Not supported:
+```
+ecrecover
+keccak256
+ripemd160
+sha3
+```
+# Members of Address Types
+
+Allowed Solidity actions:
+```
+<address payable>.transfer(uint256 amount):
+send given amount of Wei to Address, reverts on failure, forwards 2300 gas stipend, not adjustable
+```
+Partially supported actions:
+```
+<address>.balance => balance (of current contract only)
+```
+
+Unsupported actions:
+```
+<address payable>.send(uint256 amount)
+<address>.call(bytes memory) returns (bool, bytes memory):
+```
