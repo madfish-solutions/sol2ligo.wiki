@@ -109,3 +109,4 @@ Unsupported actions:
 address(this) => self_address
 this => get_contract(self_address)
 ```
+Destruct functions (`suicide`, `selfdestruct`) are not supported by Ligo.
