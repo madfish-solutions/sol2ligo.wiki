@@ -65,6 +65,8 @@ require(bool condition) => if condition then skip else failwith(string error_msg
 revert() => failwith(string error_msg)
 ```
 
+Note: other dialects allow assert syntax. 
+
 # Mathematical and Cryptographic Functions
 
 Ligo doesn't support all solidity mathematical functions:
@@ -86,9 +88,9 @@ sha3
 
 Allowed Solidity actions:
 ```
-<address payable>.transfer(uint256 amount):
-send given amount of Wei to Address, reverts on failure, forwards 2300 gas stipend, not adjustable
+<address payable>.transfer(uint256 amount)
 ```
+
 Partially supported actions:
 ```
 <address>.balance => balance (of current contract only)
@@ -97,5 +99,13 @@ Partially supported actions:
 Unsupported actions:
 ```
 <address payable>.send(uint256 amount)
-<address>.call(bytes memory) returns (bool, bytes memory):
+<address>.call(bytes memory)
+<address>.staticcall(bytes memory)
+<address>.delegatecall(bytes memory)
+```
+
+# Contract Related
+```
+address(this) => self_address
+this => get_contract(self_address)
 ```
