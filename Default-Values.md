@@ -1,0 +1,12 @@
+```
+boolean: false - False
+string: "" - 
+int: 0 - 0
+uint: 0 - 0n
+enum: the first element of the enum - enum[NAME_OF_FIRST_KEY] (if enum represented as map)
+address: 0x0 - ("0x0": address)
+mapping: empty mapping - (map end: map(key_type, value_type))
+struct: a struct where all members are set to initial values - the same
+array dynamically-sized: [] - (map end: map(nat, value_type))
+fixed-sized: an array of the fixed size where all elements are set to initial values - (map end: map(nat, value_type))
+```
