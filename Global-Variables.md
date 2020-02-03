@@ -79,10 +79,10 @@ sha256(bytes memory) => sha_256
 
 Not supported:
 ```
-ecrecover
-keccak256
+ecrecover(byetes msg, bytes32 v, bytes32 r, bytes32 s) => address (may be replaced with crypto_check(pk: key, signed: signature, msg: bytes)) => bool
+keccak256 
 ripemd160
-sha3
+sha3 (may be replaced with blake2b)
 ```
 # Members of Address Types
 
