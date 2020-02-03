@@ -51,7 +51,7 @@ tx.gasprice
 
 
 ```
-abi.decode => [[not supported by pascalligo but other ligo dialects]]
+abi.decode => bytes_unpack
 abi.encode => bytes_pack
 abi.encodePacked => bytes_pack
 abi.encodeWithSelector => bytes_pack
