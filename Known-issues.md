@@ -27,3 +27,5 @@ We empirically found that Ligo fails with long names. There is a related [issue]
 ## Number types
 
 Solidity support a variety of types (up tо 256 bits) meanwhile Ligo(and Michelson) has only two: `nat` and `int`(63 bits). That's why some numbers may not fit into cell.
+
+## Hash functions
