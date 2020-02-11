@@ -23,3 +23,7 @@ Ligo only allows calling functions defined above. That's why it is impossible fo
 ## Name length for types
 
 We empirically found that Ligo fails with long names. There is a related [issue](https://gitlab.com/ligolang/ligo/issues/145) on Ligo Gitlab But seems Michelson doesn't have any [limits](https://gitlab.com/tezos/tezos/-/blob/master/docs/_extensions/michelsonlexer.py) for that.
+
+## Number types
+
+Solidity support a variety of types (up tо 256 bits) meanwhile Ligo(and Michelson) has only two: `nat` and `int`(63 bits). That's why some numbers may not fit into cell.
