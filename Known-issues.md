@@ -16,5 +16,10 @@ Read more: https://ligolang.org/docs/language-basics/loops/#for-loop
 
 Inline assembly can be used for some low-level computations. Michelson doesn't have any analog for such a feature.
 
-## Self recursion
+## Self recursion & function calls
 
+Ligo only allows calling functions defined above. That's why it is impossible for the function to call itself or any method below. 
+
+## Name length for types
+
+We empirically found that Ligo fails with long names. There is a related [issue](https://gitlab.com/ligolang/ligo/issues/145) on Ligo Gitlab But seems Michelson doesn't have any [limits](https://gitlab.com/tezos/tezos/-/blob/master/docs/_extensions/michelsonlexer.py) for that.
