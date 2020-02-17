@@ -28,6 +28,7 @@
 | *Arithmetic binary operators*              |                                                              |                                                    |                                  |
 | `=`                                        | yes                                                          | yes                                                | partially (different types are not always supported)    |
 | `+` `-` `*` `/` `%`                        | yes                                                          | yes                                                | yes (need check fo all types)    |
+| `&&` `||`                                  | yes                                                          | yes                                                | partially (works ok only with bool)    |
 | `==` `!=`                                  | yes                                                          | yes                                                | partially (different types are not always supported)    |
 | `<` `<=` `>` `>=`                          | yes                                                          | yes                                                | partially (bytes not supported)  |
 | `<<` `>>`                                  | yes                                                          | yes                                                | yes (only last LIGO builds)      |
@@ -71,7 +72,7 @@
 | `throw`                                    | yes                                                          | yes                                                | yes                              |
 | `continue`, `break`                        | yes                                                          | partially (comment generated)                      | partially (PascalLIGO has no support) |
 | `return`                                   | yes                                                          | partially (only 1 return at end is supported)      | partially (PascalLIGO has no return in the middle support) |
-| Comments                                   | yes (ignored TBD fix)                                        | yes                                                | yes                              |
+| Comments                                   | partially (ignored TBD fix)                                  | yes                                                | yes                              |
 | Function call                              | yes                                                          | yes                                                | yes                              |
 | Function call (pure)                       | yes                                                          | yes                                                | yes                              |
 | Function call (library no using)           | yes                                                          | yes                                                | no (we emulate)                  |
@@ -83,6 +84,7 @@
 | contract inheritance with constructor call | yes                                                          | yes                                                | no (we emulate)                  |
 | struct declaration                         | yes                                                          | yes                                                | yes                              |
 | struct/contract field declaration          | yes                                                          | yes                                                | yes                              |
+| enum declaration                           | yes                                                          | yes                                                | yes                              |
 | pure                                       | yes                                                          | yes                                                | yes                              |
 | view                                       | yes                                                          | no (TBD)                                           | yes                              |
 | internal                                   | yes                                                          | yes                                                | yes                              |
