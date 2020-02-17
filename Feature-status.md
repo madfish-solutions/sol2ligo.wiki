@@ -23,8 +23,6 @@
 | int                                        | yes                                                          | yes                                                | yes                              |
 | uint                                       | yes                                                          | yes                                                | yes (proper nat const)           |
 | string                                     | yes                                                          | yes                                                | yes                              |
-| *Global variables*                         |                                                              |                                                    |                                  |
-| `TBD see related issue`                    |                                                              |                                                    |                                  |
 | *Unary operators*                          |                                                              |                                                    |                                  |
 | `!` `-` `a++` `a--` `++a` `--a`            | yes                                                          | partially (-uint is vulnerability and will throw)  | yes (need check fo all types)    |
 | *Arithmetic binary operators*              |                                                              |                                                    |                                  |
@@ -41,11 +39,38 @@
 | *Other operators*                          |                                                              |                                                    |                                  |
 | Type cast                                  | yes                                                          | partially                                          | partially                        |
 | `new`                                      | yes                                                          | partially                                          | yes                              |
+| Array init (e.g. `[1,2,3]`)                | yes                                                          | yes                                                | yes                              |
+| Ternary (e.g. `a?b:c`)                     | yes                                                          | yes                                                | yes                              |
+| *Global variables*                         |                                                              |                                                    |                                  |
+| `now`                                      | yes                                                          | yes                                                | yes                              |
+| `msg.sender`                               | yes                                                          | yes                                                | yes                              |
+| `tx.origin`                                | yes                                                          | yes                                                | yes                              |
+| `block.timestamp`                          | yes                                                          | yes                                                | yes                              |
+| `block.coinbase`                           | yes                                                          | partially (we provide burn address)                | TBD                              |
+| `block.difficulty`                         | yes                                                          | partially (we provide 0)                           | no                               |
+| `block.gaslimit`                           | yes                                                          | partially (we provide 0)                           | TBD                              |
+| `block.number`                             | yes                                                          | partially (we provide 0)                           | TBD                              |
+| `msg.data`                                 | yes                                                          | partially (we provide empty bytes array)           | no (incompatible format)         |
+| `msg.gas`                                  | yes                                                          | partially (we provide 0)                           | TBD                              |
+| `msg.sig`                                  | yes                                                          | partially (we provide empty bytes array)           | no (incompatible format)         |
+| `tx.gasprice`                              | yes                                                          | partially (we provide 0)                           | TBD                              |
+| *Global functions*                         |                                                              |                                                    |                                  |
+| `require`                                  | yes                                                          | yes                                                | yes                              |
+| `assert`                                   | yes                                                          | yes                                                | yes                              |
+| `revert`                                   | yes                                                          | yes                                                | yes                              |
+| `abi.encodePacked`                         | yes                                                          | yes (skipped)                                      | no (but just skip is ok)         |
+| TBD                                        |                                                              |                                                    |                                  |
 | **Statements**                             |                                                              |                                                    |                                  |
 | variable declaration with type             | yes                                                          | yes                                                | yes                              |
 | variable declaration with type with assigned value| yes                                                   | yes                                                | yes                              |
 | variable declaration no type with assigned value  | yes                                                   | yes                                                | yes                              |
 | multiple variable declaration no type with assigned value  | yes                                          | partially (TBD holes are not supported yet)        | yes                              |
+| `if`                                       | yes                                                          | yes                                                | yes                              |
+| `while`                                    | yes                                                          | yes                                                | yes                              |
+| `for`                                      | yes                                                          | yes (emulated with while)                          | no (emulated)                    |
+| `throw`                                    | yes                                                          | yes                                                | yes                              |
+| `continue`, `break`                        | yes                                                          | partially (comment generated)                      | partially (PascalLIGO has no support) |
+| `return`                                   | yes                                                          | partially (only 1 return at end is supported)      | partially (PascalLIGO has no return in the middle support) |
 | Comments                                   | yes (ignored TBD fix)                                        | yes                                                | yes                              |
 | Function call                              | yes                                                          | yes                                                | yes                              |
 | Function call (pure)                       | yes                                                          | yes                                                | yes                              |
@@ -72,7 +97,10 @@
 | **Deployment**                             |                                                              |                                                    |                                  |
 | call constructor on deploy                 | yes                                                          | yes                                                | no (you need call manually)      |
 | **API**                                    |                                                              |                                                    |                                  |
-| *hash functions*                           |                                                              |                                                    |                                  |
-| `TBD see related ticket`                   |                                                              |                                                    |                                  |
+| *cryptography related functions*           |                                                              |                                                    |                                  |
+| `sha256`                                   | yes                                                          | yes                                                | yes                              |
+| `sha3`, `keccak256`                        | yes                                                          | partially (we call sha256)                         | no                               |
+| `ripemd160`                                | yes                                                          | partially (we call blake2b)                        | no                               |
+| `ecrecover`                                | yes                                                          | partially (just pass)                              | no                               |
 
 
