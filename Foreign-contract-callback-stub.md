@@ -1,0 +1,2 @@
+Unlike Ethereum, Tezos has much lower level system for calling foreign contracts. Rationale for that is whole other topic. Problem here is that you can't have your return values like you do in Ethereum. Following Solidity code:
+`uint b = token.balance(user_address);`  
