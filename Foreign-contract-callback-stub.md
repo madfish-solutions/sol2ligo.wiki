@@ -5,14 +5,14 @@ uint b = token.balance(user_address);
 ```
 has no direct translation to LIGO whatsoever.
 This can't be done:
-```ligo
+```pascal
 (* incorrect code *)
 const b : nat = transaction(unit, 0tez, Tezos.get_entrypoint("%GetBalance", token))"
 ```
 because `transaction` is always returning an `operation`, a special Michelson command. And it cannot be issued immediately. You have to issue a `transaction` to another contract and have a callback waiting for answer prepared beforehand. Because actual foreign contract call is executed after your current contract ends execution.
 
 So to subscribe to another contract response in LIGO one would:
-```ligo
+```pascal
 (* declare a callback *)
 function getBalanceCallback (const self : state; const balance_ : nat) : (list(operation) * state) is
 block {
