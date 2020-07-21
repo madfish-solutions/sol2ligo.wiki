@@ -33,3 +33,16 @@ Solidity support a variety of types (up tо 256 bits) meanwhile default LIGO (an
 Solidity supports the following cryptographic functions: `sha256`, `keccak256`, `ripemd160`, `sha3`, `ecrecover`.
 
 Meanwhile, Ligo only supports sha256, sha512, blake2b and crypto_check.
+
+## ecrecover
+There is no direct translation of `ecrecover` to LIGO. You may want to attempt manual conversion though.
+
+Solidity code:
+```solidity
+ecrecover(hash, v, r, s) == address
+```
+is roughly equivalent to LIGO
+```pascal
+Crypto.check (address, signed, hash)
+```
+Where Solidity `v,r,s` in a way are components of LIGO's `signed` signature
