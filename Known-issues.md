@@ -4,6 +4,10 @@ Solidity events are interfaces with EVM logging functionality. Each event type i
 
 Michelson doesn't have any analog for logging and that's why LIGO doesn't support events.
 
+## Solidity versions
+
+Translation will fail if your `.sol` contract imports other contracts with different Solidity versions. You might need to manually go through every contract before translation and make them use the same version even for minor revisions.
+
 ## Continue & Break
 
 In Solidity one may skip executing single loop cycle by `continue` or halt loop execution by `break` statement. 
