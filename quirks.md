@@ -22,3 +22,6 @@ Whole state should be stored as an object and returned from main function
 
 ### Router
 Since it is impossible to call separate functions in one contract from outside we are going to create router type and records for every function call like it is done in NFT token proposed interface https://nft.stove-labs.com/ .
+
+### Using for directive
+Solidity `using` directive like `using ExactMath for uint` is being inlined. For example, your code `n.exactAdd(1);` will be transalated as `exactMath_exactAdd(n, 1n)` because there is no other way to do so in LIGO.
