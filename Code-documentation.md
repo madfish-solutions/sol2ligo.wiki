@@ -11,6 +11,9 @@ Translation is split into a few phases usually separated by files. They go in th
 
 ## Common abbreviations
 `jl` - join list. A list of something to be joined later
+
 `ds` - default state. Translation stage which generates default contract state needed for its origination
+
 `ti` - type inference
+
 `sink_list` - an array holding data to be prepended or, sometimes, to be placed at the top 
