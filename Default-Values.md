@@ -16,6 +16,8 @@
 
 `array`: `(map end: map(nat, value_type))` - `nat` is the index of map
 
+`timestamp`: `abs(now - (\"1970-01-01T00:00:00Z\" : timestamp))` - since Solidity timestamp is stored in `uint` to emulate the same behaviour we convert Tezos timestamp typed value by subtracting "beginning of unix times" from it
+
 ## Address
 We chose to go with `tz1ZZZZZZZZZZZZZZZZZZZZZZZZZZZZNkiRg` since it is superultra computationally difficult to find private key for public key corresponding to hash producing this address. We would go with all 'Z' for that matter, but Tezos addresses should be checksummed, therefore a suffix has to be present.
 
