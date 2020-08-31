@@ -10,7 +10,7 @@ Sol2LIGO - is a Solidity to Ligo transpiler that aims to convert Solidity source
 ## How it works?
 Just pass a Solidity source code file to it and get LIGO code (Pascal dialect) out of it. Next you do some manual fixes. Then you test and audit your contract. And viola!
 
-There are two versions of the transpiler: web version available online here and CLI version available in this repository. To install and use console version please refer to README of this repository.
+There are two versions of the transpiler: web version available online [here](https://madfish-solutions.github.io/sol2ligo/) and CLI version available in this repository. To install and use console version please refer to README of this repository.
 
 ## How to proceed
 
