@@ -50,3 +50,7 @@ is roughly equivalent to LIGO
 Crypto.check (address, signed, hash)
 ```
 Where Solidity `v,r,s` in a way are components of LIGO's `signed` signature
+
+## Unary ++ and -- operations
+There is no direct analog in LIGO for unary expressions. We replace them with `x = x + 1` or similar, but that is a statement, not an expression, those can't be used inside conditions like `if (x++)` for example.
+
