@@ -1,7 +1,7 @@
 There are some specific variables and functions in Solidity and Ligo that are commonly used for smart contract development. The list of such Solidity entities can be found in the appropriate [article](https://solidity.readthedocs.io/en/v0.5.3/units-and-global-variables.html?highlight=global). And current page discuss their counterparts in Ligo.  
 
 # Ether Units
-Ether and Tez have different precision. The smallest part of Ethereum is wei, 1ether == 1e18wei, meanwhile, the smallest part of Tez is mutez, 1tez = 1e6mutez. So the compiler use following convention:
+Ether and Tez have different precision. The smallest part of Ethereum is wei, 1ether == 1e18wei, meanwhile, the smallest part of Tez is mutez, 1tez = 1e6mutez. So we use the following convention:
 
 ```
 szabo => 1mutez
